@@ -21,7 +21,7 @@
         messagesArea.appendChild(messageElement);
         messagesArea.scrollTop = messagesArea.scrollHeight;
     }
-};
+;
 const questions = [
   "من وين من ليبيا؟",
   "شن جوّك اليوم؟",
