@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function appendMessage(sender, text) {
     const messageElement = document.createElement('div');
     messageElement.style.marginBottom = '10px';
-    messageElement.innerHTML = <strong>${sender}:</strong> ${text};
+    messageElement.innerHTML = '<strong>${sender}:</strong> ${text}';
     messagesArea.appendChild(messageElement);
     messagesArea.scrollTop = messagesArea.scrollHeight;
   }
