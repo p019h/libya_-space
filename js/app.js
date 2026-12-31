@@ -20,8 +20,7 @@
         messageElement.innerHTML = `<strong>${sender}:</strong> ${text}`;
         messagesArea.appendChild(messageElement);
         messagesArea.scrollTop = messagesArea.scrollHeight;
-    }
-);
+    };
 const questions = [
   "من وين من ليبيا؟",
   "شن جوّك اليوم؟",
