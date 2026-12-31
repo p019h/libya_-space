@@ -245,7 +245,7 @@
           <span id="mg-timer" style="color:#fbbf24; font-weight:bold;">${triviaState.timeLeft}ث</span>
           ${backButtonHtml()}
         </div>
-        <div style="font-size:11px; color:#9ca3af; margin-bottom:6px;">التصنيف: ${triviaCategories[qObj.cat] \vert{}\vert{} 'عامة'} \vert{} النقاط: ${triviaState.score}</div>
+        <div style="font-size:11px; color:#9ca3af; margin-bottom:6px;">التصنيف: ${triviaCategories[qObj.cat] \vert{}\vert{} 'عامة'} \vert{} النقاط: ${triviaState.score}</div>};
         <p style="font-size:15px; font-weight:bold; margin:0 0 12px;">${qObj.q}</p>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           ${qObj.options.map((opt, i) => `
