@@ -55,72 +55,35 @@ questions.forEach(q => {
 if (chatInterface) {
   chatInterface.parentNode.insertBefore(buttonContainer, chatInterface);
 }a
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة الدردشة الليبية</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+document.addEventListener('DOMContentLoaded', () => {
+  const messageInput = document.getElementById('message-input');
+  const sendButton = document.getElementById('send-btn');
+  const messagesArea = document.getElementById('messages-container');
 
-    <!-- الشريط العلوي والتنقل بين الغرف -->
-    <header>
-        <nav>
-            <button class="nav-btn active" data-room="dating">شات التعارف</button>
-            <button class="nav-btn" data-room="friendship">شات الصداقة</button>
-            <button class="nav-btn" data-room="gaming">شات الألعاب</button>
-        </nav>
-        <div class="header-actions">
-            <!-- زر التخطي -->
-            <button id="skipBtn" class="action-btn skip">تخطي (Skip)</button>
-            <!-- زر البلاغ -->
-            <button id="reportBtn" class="action-btn report">إبلاغ</button>
-        </div>
-    </header>
+  function sendMessage() {
+    const text = messageInput.value.trim();
+    if (text !== '') {
+      appendMessage('أنت', text);
+      messageInput.value = '';
+    }
+  }
 
-    <!-- منطقة المحادثة الرئيسية -->
-    <main id="chat-interface">
-        <div id="messages-container"></div>
+  function appendMessage(sender, text) {
+    const messageElement = document.createElement('div');
+    messageElement.style.marginBottom = '10px';
+    messageElement.innerHTML = <strong>${sender}:</strong> ${text};
+    messagesArea.appendChild(messageElement);
+    messagesArea.scrollTop = messagesArea.scrollHeight;
+  }
 
-        <!-- زر إضافة صديق يظهر في شات الألعاب -->
-        <div id="gaming-controls" class="room-control hidden">
-            <button id="addFriendBtn" class="action-btn add-friend">إضافة صديق</button>
-        </div>
-    </main>
+  if (sendButton) {
+    sendButton.addEventListener('click', sendMessage);
+  }
 
-    <!-- واجهة الإرسال ومشاركة الوسائط -->
-    <footer>
-        <!-- شاشة معاينة الوسائط قبل الإرسال -->
-        <div id="media-preview-tray" class="hidden">
-            <img id="image-preview" src="" alt="معاينة">
-            <button id="remove-media-btn">✕</button>
-        </div>
-
-        <form id="chat-form">
-            <button type="button" id="upload-media-btn" title="مشاركة صورة">🖼️</button>
-            <input type="file" id="media-input" accept="image/*" class="hidden">
-            <input type="text" id="messageInput" placeholder="اكتب رسالتك هنا..." autocomplete="off">
-            <button type="submit" id="sendBtn">إرسال</button>
-        </form>
-    </footer>
-
-    <!-- نافذة الإبلاغ المنبثقة -->
-    <div id="report-modal" class="modal hidden">
-        <div class="modal-content">
-            <h3>سبب البلاغ</h3>
-            <select id="report-reason">
-                <option value="spam">محتوى مزعج</option>
-                <option value="inappropriate">محتوى غير لائق</option>
-                <option value="harassment">مضايقة</option>
-            </select>
-            <button id="confirm-report">تأكيد البلاغ</button>
-            <button id="close-modal">إلغاء</button>
-        </div>
-    </div>
-
-    <script src="app.js"></script>
-</body>
-</html>
+  if (messageInput) {
+    messageInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+  }
+});
 
