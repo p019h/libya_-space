@@ -1,22 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const regionButtons = document.querySelectorAll('.region-btn');
-    const regionSelection = document.querySelector('.region-selection');
-    const chatInterface = document.querySelector('.chat-interface');
-    const messageInput = document.querySelector('#messageInput');
-    const sendButton = document.querySelector('#sendBtn');
-    const messagesArea = document.querySelector('.messages-area');
 
-    let selectedRegion = '';
-
-    // اختيار المنطقة
-    regionButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            selectedRegion = button.getAttribute('data-region');
-            regionSelection.style.display = 'none';
-            chatInterface.style.display = 'flex';
-            appendMessage('نظام', `تم الاتصال بغرفة: ${selectedRegion}. ابدأ الدردشة الآن.`);
-        });
-    });
 
     // إرسال الرسالة
     sendButton.addEventListener('click', sendMessage);
